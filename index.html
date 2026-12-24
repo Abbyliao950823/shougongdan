@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>收工單｜勾一張單，寫好五張貼文</title>
+<meta name="description" content="給川魚堂藥膳火鍋老闆用的打烊工具。勾今天發生的事，IG、Threads、FB、LINE、Google 商家五張貼文會跟著寫好。學生參賽作品，非官方網站。">
+<meta name="theme-color" content="#1f4a3e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f8d0d6'/%3E%3Cpath d='M6 6h20v20H6z' fill='none' stroke='%23a51d2a' stroke-width='2'/%3E%3Cpath d='M9 16l6 7L28 5' fill='none' stroke='%231d3c9c' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Iansui&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="wall">
+
+<!-- 蓋章用的濾鏡：讓印章邊緣有缺墨的感覺 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -7 4.9"/><feComposite in="SourceGraphic" operator="in"/></filter></svg>
+
+<main class="stage">
+  <p class="howto">勾今天發生的事，五張貼文會跟著寫好。</p>
+
+  <!-- 收工單 -->
+  <section class="slip" aria-labelledby="slip-title">
+    <form class="sheet" id="sheet" autocomplete="off">
+      <div class="sheet-head"><h1 id="slip-title">收工單</h1><span class="day">營業日<b id="biz-day"></b></span></div>
+      <div class="grid">
+        <div class="row" role="group" aria-label="今天"><div class="k">今天</div><div class="opts" data-group="today" data-items="很冷,下雨,客滿,很安靜"></div></div>
+        <div class="row" role="group" aria-label="賣完"><div class="k">賣完</div><div class="opts" data-group="sold" data-items="藥膳,蒙古,麻辣,月見火山鍋"></div></div>
+        <div class="row"><label class="k" for="f-dish">新菜</label><input class="fill" id="f-dish" name="dish" maxlength="20" placeholder="寫菜名"></div>
+        <div class="row" role="group" aria-label="店貓酒酒"><div class="k">酒酒</div><div class="opts three" data-group="cat" data-items="睡整天,討貓條,誰都不理"></div></div>
+        <div class="row"><div class="k" id="k-off">店休</div><button class="fill pick" type="button" id="off-btn" aria-expanded="false" aria-controls="cal" aria-describedby="k-off">選日期</button></div>
+        <div class="cal" id="cal" hidden></div>
+        <div class="row"><label class="k" for="f-quote">客人說</label><input class="fill" id="f-quote" name="quote" maxlength="50" placeholder="今天聽到的一句話"></div>
+        <div class="row"><label class="k" for="f-note">備註</label><input class="fill" id="f-note" name="note" maxlength="60" placeholder="還有什麼要講的"></div>
+      </div>
+      <button class="wipe" type="button" id="wipe">全部擦掉</button>
+    </form>
+  </section>
+
+  <!-- 夾單軌。手機上點單頭換單子；電腦版五張一起掛著 -->
+  <div class="pass">
+    <nav class="rail wall" id="rail" aria-label="五張貼文">
+      <div class="bar"></div>
+      <div class="stubs" id="stubs"></div>
+    </nav>
+    <div class="tickets" id="tickets"><div class="bar b1"></div><div class="bar b2"></div></div>
+  </div>
+</main>
+
+<div class="after">
+  <section class="tools" aria-label="其他">
+    <p class="law">「已核對」只是關鍵字初篩，不是法律判定。食品宣稱醫療效能，依食安法第 45 條可罰 60 萬到 500 萬元，拿不準就別寫。</p>
+    <div class="polish"><button class="btn cream" type="button" id="polish">交給 Claude 潤稿</button>
+      <p>會複製一份指令，裡面有你勾的內容、店家資料和規則。打開 Claude 貼上就好。</p></div>
+  </section>
+
+  <details class="shop" id="shop">
+    <summary>改店家資料</summary>
+    <form id="shop-form" autocomplete="off"></form>
+  </details>
+
+  <footer>
+    <p>你勾的、寫的、改的，都只存在你這台手機或電腦的瀏覽器裡，不會傳出去，也沒有追蹤。過了早上 6 點會換一張新的收工單。字型從 Google Fonts 載入，Google 會收到一般的連線紀錄。</p>
+    <p>字型 Iansui、Noto Serif TC、Noto Sans TC，皆為 SIL Open Font License 1.1 授權。</p>
+    <p>學生參賽作品，非川魚堂官方網站。製作：廖鈺瑄，使用 Claude 協助製作</p>
+  </footer>
+</div>
+
+<!-- 輪播圖放大看 -->
+<dialog id="viewer" aria-label="輪播圖">
+  <img id="viewer-img" src="data:," alt="">
+  <div class="viewer-acts"><button class="btn cream" type="button" id="viewer-prev">上一張</button><button class="btn cream" type="button" id="viewer-next">下一張</button><button class="btn cream" type="button" id="viewer-save">存這張</button><button class="btn cream" type="button" id="viewer-close">關掉</button></div>
+</dialog>
+
+<p class="toast" id="toast" role="status" aria-live="polite"></p>
+<noscript><p class="howto">這張單子要開啟 JavaScript 才能用。</p></noscript>
+
+<script src="js/shop.js"></script>
+<script src="js/dates.js"></script>
+<script src="js/copy.js"></script>
+<script src="js/check.js"></script>
+<script src="js/slides.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
