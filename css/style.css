@@ -191,3 +191,7 @@ dialog img{display:block;width:auto;max-width:100%;max-height:calc(96dvh - 130px
   .toast{bottom:32px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+/* 捲軸也用單子的顏色 */
+html{scrollbar-color:#7d8683 #173a31}
+.slides{scrollbar-width:thin;scrollbar-color:#a51d2a transparent}
